@@ -3,3 +3,5 @@ minimumReleaseAgeExclude:
   - '@tanstack/react-query@5.108.8'
 ignoredBuiltDependencies:
   - msw
+allowBuilds:
+  msw: set this to true or false
