@@ -1,0 +1,35 @@
+# Ejemplo equivalente para Azure Pipelines (sin ejecutar en este entorno).
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+    displayName: 'Instalar Node.js 22'
+
+  - script: |
+      corepack enable
+      corepack prepare pnpm@10 --activate
+      pnpm install --frozen-lockfile
+    displayName: 'Instalar dependencias con pnpm'
+
+  - script: pnpm run lint
+    displayName: 'Lint (ESLint --max-warnings 0)'
+
+  - script: pnpm run format:check
+    displayName: 'Verificar formato (Prettier)'
+
+  - script: pnpm run typecheck
+    displayName: 'Typecheck (tsc --noEmit)'
+
+  - script: pnpm test
+    displayName: 'Pruebas unitarias e integración (Vitest)'
+
+  - script: pnpm run build
+    displayName: 'Build de producción (Vite)'
